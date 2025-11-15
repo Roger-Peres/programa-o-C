@@ -1,0 +1,88 @@
+#include <stdio.h>
+
+#define TAM 10      // Tamanho do tabuleiro (10x10)
+#define NAVIO 3     // Tamanho dos navios
+#define AGUA 0      // Valor que representa água
+#define NAVIO_ID 3  // Valor que representa navio no tabuleiro
+
+int main() {
+    int tabuleiro[TAM][TAM];
+    
+    // -----------------------------
+    // 1. Inicializar o tabuleiro
+    // -----------------------------
+    for (int i = 0; i < TAM; i++) {
+        for (int j = 0; j < TAM; j++) {
+            tabuleiro[i][j] = AGUA;  // Todas as posições começam com água
+        }
+    }
+
+    // ---------------------------------------------------------
+    // 2. Definir coordenadas iniciais dos navios (fixo no código)
+    // ---------------------------------------------------------
+    int linhaNavioH = 2;   // Linha onde o navio horizontal começa
+    int colunaNavioH = 4;  // Coluna inicial do navio horizontal
+
+    int linhaNavioV = 5;   // Linha inicial do navio vertical
+    int colunaNavioV = 1;  // Coluna onde o navio vertical começa
+
+    // ---------------------------------------------------------
+    // 3. Validar posicionamento horizontal
+    // ---------------------------------------------------------
+    if (colunaNavioH + NAVIO > TAM) {
+        printf("Erro: Navio horizontal fora dos limites!\n");
+        return 1;
+    }
+
+    // ---------------------------------------------------------
+    // 4. Validar posicionamento vertical
+    // ---------------------------------------------------------
+    if (linhaNavioV + NAVIO > TAM) {
+        printf("Erro: Navio vertical fora dos limites!\n");
+        return 1;
+    }
+
+    // ---------------------------------------------------------
+    // 5. Validar sobreposição entre os navios
+    // ---------------------------------------------------------
+    for (int i = 0; i < NAVIO; i++) {
+        int posH_linha = linhaNavioH;
+        int posH_coluna = colunaNavioH + i;
+
+        int posV_linha = linhaNavioV + i;
+        int posV_coluna = colunaNavioV;
+
+        if (posH_linha == posV_linha && posH_coluna == posV_coluna) {
+            printf("Erro: Navios se sobrepoem!\n");
+            return 1;
+        }
+    }
+
+    // ---------------------------------------------------------
+    // 6. Posicionar navio horizontal no tabuleiro
+    // ---------------------------------------------------------
+    for (int i = 0; i < NAVIO; i++) {
+        tabuleiro[linhaNavioH][colunaNavioH + i] = NAVIO_ID;
+    }
+
+    // ---------------------------------------------------------
+    // 7. Posicionar navio vertical no tabuleiro
+    // ---------------------------------------------------------
+    for (int i = 0; i < NAVIO; i++) {
+        tabuleiro[linhaNavioV + i][colunaNavioV] = NAVIO_ID;
+    }
+
+    // ---------------------------------------------------------
+    // 8. Exibir o tabuleiro
+    // ---------------------------------------------------------
+    printf("\n====== TABULEIRO BATALHA NAVAL ======\n\n");
+
+    for (int i = 0; i < TAM; i++) {
+        for (int j = 0; j < TAM; j++) {
+            printf("%d ", tabuleiro[i][j]);
+        }
+        printf("\n");
+    }
+
+    return 0;
+}
